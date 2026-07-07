@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.dell/github-enterprise",
+  "title": "GitHub Enterprise",
+  "description": "Search code, manage pull requests, and read issues on Dell GitHub Enterprise",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.dell.com/tools/mcp-github",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://github.githubassets.com/favicons/favicon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.dell.com/github/mcp"
+    }
+  ]
+}
