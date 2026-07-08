@@ -27,14 +27,6 @@ is the approval process.
 3. Populate `title` and `icons` — the marketplace uses them as display name and icon.
 4. Open a PR. Merge to main triggers a rebuild of the whole registry.
 
-Server types:
-- **Remote servers** (internal streamable-http/SSE endpoints): use `remotes`.
-- **Local/stdio servers** (run on the developer machine): use `packages` with
-  `transport: {"type": "stdio"}`, a `registryType` (`npm`, `pypi`, `oci`,
-  `nuget`, `mcpb`) and a `runtimeHint` (`npx`, `uvx`, `docker`, `dnx`).
-  Locally-run Docker containers are `registryType: "oci"` + `runtimeHint: "docker"`.
-  Bespoke scripts must first be published to an internal artifact store.
-
 The registry entry is discovery metadata only — nothing is proxied through the
 registry host. The `repository` field is display-only provenance; what actually
 gets installed/connected is `packages`/`remotes`.
@@ -126,8 +118,7 @@ registry's list endpoint into the URL box at the top, e.g.
 
 ## Deployment (not yet configured)
 
-CI builds `dist/` and uploads it as an artifact. When hosting is chosen
-(preferred order: Artifactory generic repo, nginx VM, object storage + CDN),
+CI builds `dist/` and uploads it as an artifact. When hosting is chosen,
 add a deploy step that publishes `dist/` verbatim, ensuring:
 - HTTPS with a cert trusted by developer machines
 - `Content-Type: application/json`
@@ -137,5 +128,4 @@ add a deploy step that publishes `dist/` verbatim, ensuring:
 - (optional) `Access-Control-Allow-Origin` if browser-based registry UIs
   should be able to read it
 
-Then set the team settings **MCP registry URL** to the base URL (test both
-with and without a `/v0.1` suffix; the client probes `{base}/{v0.1|v0}/servers?limit=1`).
+Then set the team settings **MCP registry URL** to the base URL (e.g. `https://localhost:8443/v0.1`)
