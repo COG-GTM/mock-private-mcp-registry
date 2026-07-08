@@ -3,7 +3,7 @@
   "name": "com.dell/notion",
   "title": "Notion",
   "description": "Official Notion MCP server - search, read, and edit Notion pages and databases",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "websiteUrl": "https://developers.notion.com/docs/mcp",
   "icons": [
     {

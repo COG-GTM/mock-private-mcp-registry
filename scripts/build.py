@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compile servers/*.json into static MCP Registry API responses under dist/.
 
-Model 1 (current-version-only): each source file carries exactly one version;
+Each source file carries exactly one version;
 history lives in git. Emits, per the MCP Registry API (2025-12-01):
 
   dist/v0.1/servers/index.json                                   -> GET /v0.1/servers

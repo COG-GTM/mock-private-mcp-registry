@@ -8,8 +8,6 @@ conforms to the read-side of the official
 team settings **MCP registry URL** field so the desktop marketplace shows only
 these servers.
 
-There is no publish API: **publishing a server = merging a PR**. The PR review
-is the approval process.
 
 ## Adding or updating a server
 
@@ -33,8 +31,7 @@ Server types:
   Locally-run Docker containers are `registryType: "oci"` + `runtimeHint: "docker"`.
   Bespoke scripts must first be published to an internal artifact store.
 
-The registry entry is discovery metadata only — nothing is proxied through the
-registry host.
+The registry entry is discovery metadata only — nothing is proxied through the registry host.
 
 ## Layout
 
@@ -94,5 +91,4 @@ add a deploy step that publishes `dist/` verbatim, ensuring:
   nginx `try_files $uri $uri/index.json =404`)
 - `%2F` is not decoded before path matching
 
-Then set the team settings **MCP registry URL** to the base URL (test both
-with and without a `/v0.1` suffix; the client probes `{base}/{v0.1|v0}/servers?limit=1`).
+Then set the team settings **MCP registry URL** to the base URL (e.g. `https://localhost:8443/v0.1`)

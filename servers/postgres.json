@@ -3,7 +3,7 @@
   "name": "com.dell/postgres",
   "title": "PostgreSQL (Local)",
   "description": "Postgres MCP Pro: safe SQL access, index tuning, and health checks (runs locally via uvx)",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "repository": {
     "url": "https://github.com/crystaldba/postgres-mcp",
     "source": "github"
