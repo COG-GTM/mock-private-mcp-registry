@@ -2,10 +2,10 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.dell/postgres",
   "title": "PostgreSQL (Local)",
-  "description": "Read-only access to Dell PostgreSQL databases (runs locally via npx)",
+  "description": "Read-only access to PostgreSQL databases (runs locally via npx)",
   "version": "1.0.0",
   "repository": {
-    "url": "https://github.dell.com/tools/mcp-postgres",
+    "url": "https://github.com/modelcontextprotocol/servers-archived",
     "source": "github"
   },
   "icons": [
@@ -23,12 +23,14 @@
       "transport": {
         "type": "stdio"
       },
-      "environmentVariables": [
+      "packageArguments": [
         {
-          "name": "DATABASE_URL",
-          "description": "PostgreSQL connection string (postgres://user:pass@host:5432/db)",
+          "type": "positional",
+          "valueHint": "database_url",
+          "description": "PostgreSQL connection URL (postgresql://user:pass@host:5432/mydb)",
           "isRequired": true,
-          "isSecret": true
+          "isSecret": true,
+          "placeholder": "postgresql://localhost/mydb"
         }
       ]
     }
