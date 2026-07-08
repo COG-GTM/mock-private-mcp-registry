@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.dell/filesystem",
+  "title": "Filesystem (Local)",
+  "description": "Read, write, and search files in allowed directories on the developer machine",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@modelcontextprotocol/server-filesystem",
+      "version": "2026.1.14",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "valueHint": "allowed_directory",
+          "description": "Absolute path to a directory the server is allowed to access",
+          "isRequired": true,
+          "placeholder": "/Users/me/projects"
+        }
+      ]
+    }
+  ]
+}

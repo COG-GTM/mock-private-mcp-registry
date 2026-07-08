@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.dell/notion",
+  "title": "Notion",
+  "description": "Official Notion MCP server - search, read, and edit Notion pages and databases",
+  "version": "1.0.1",
+  "websiteUrl": "https://developers.notion.com/docs/mcp",
+  "icons": [
+    {
+      "src": "https://www.notion.so/front-static/favicon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.notion.com/mcp"
+    },
+    {
+      "type": "sse",
+      "url": "https://mcp.notion.com/sse"
+    }
+  ]
+}
