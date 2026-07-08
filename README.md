@@ -109,17 +109,6 @@ caddy trust                       # one-time, needs sudo: trust Caddy's local CA
 curl -s 'https://localhost:8443/v0.1/servers?limit=1' | jq .
 ```
 
-Notes:
-- Caddy's `tls internal` auto-generates a local CA; `caddy trust` installs it
-  into the system trust store so clients on this machine accept the cert.
-- Caddy reverse-proxies to the Python dev server instead of serving `dist/`
-  directly because Caddy's `file_server` percent-decodes `%2F` before path
-  matching, which breaks the literal `com.example%2F<name>` directory names.
-- An empty response with `curl` usually means a 502: the Python backend isn't
-  running. Check with `curl -i`.
-- `https://localhost:8443` only works on this machine — teammates can't reach
-  it and won't trust the local CA. Use it for testing only.
-
 ### Visualizing the registry (browser UI)
 
 [vemonet/mcp-registry](https://github.com/vemonet/mcp-registry) is a static
@@ -135,11 +124,6 @@ registry's list endpoint into the URL box at the top, e.g.
 `http://localhost:8080/v0.1/servers`. You should see exactly the servers in
 `servers/`, with the `title`/`icons` the marketplace will display.
 
-CORS: browser UIs can only fetch the registry if it sends
-`Access-Control-Allow-Origin`. `scripts/dev-server.py` sends `*` already; if a
-browser UI should read your *production* registry, configure the same header on
-the real host ("Failed to fetch" in the UI almost always means missing CORS).
-
 ## Deployment (not yet configured)
 
 CI builds `dist/` and uploads it as an artifact. When hosting is chosen
@@ -152,11 +136,6 @@ add a deploy step that publishes `dist/` verbatim, ensuring:
 - `%2F` is not decoded before path matching
 - (optional) `Access-Control-Allow-Origin` if browser-based registry UIs
   should be able to read it
-
-Note: plain GitHub Pages / raw.githubusercontent.com cannot serve both the
-list endpoint and the per-server detail endpoints, because `/v0.1/servers`
-must be a file while `/v0.1/servers/<name>/...` require it to be a directory.
-Object stores don't have this conflict.
 
 Then set the team settings **MCP registry URL** to the base URL (test both
 with and without a `/v0.1` suffix; the client probes `{base}/{v0.1|v0}/servers?limit=1`).
