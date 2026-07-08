@@ -30,6 +30,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def guess_type(self, path):
         return "application/json" if str(path).endswith(".json") else super().guess_type(path)
 
+    def end_headers(self):
+        # Allow browser-based tools (e.g. registry UIs) to read this registry.
+        self.send_header("Access-Control-Allow-Origin", "*")
+        super().end_headers()
+
 
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
