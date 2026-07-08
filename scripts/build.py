@@ -91,7 +91,7 @@ def main():
     })
 
     for doc, resp in entries:
-        enc = urllib.parse.quote(doc["name"], safe="")  # com.dell/x -> com.dell%2Fx
+        enc = urllib.parse.quote(doc["name"], safe="")  # com.example/x -> com.example%2Fx
         vdir = base / enc / "versions"
         write_json(vdir / "index.json", {"servers": [resp], "metadata": {"count": 1}})
         write_json(vdir / doc["version"] / "index.json", resp)

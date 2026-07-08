@@ -2,7 +2,7 @@
 """Validate servers/*.json against the vendored server.json schema plus registry policy.
 
 Policy checks (always enforced):
-  - name matches com.dell/<name> (reverse-DNS namespace)
+  - name matches <NAMESPACE>/<name> (reverse-DNS namespace; see NAMESPACE below)
   - no duplicate names across files
   - version present and non-empty
   - no secret values embedded (headers/env vars with isSecret must not carry a value;
@@ -22,7 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SERVERS_DIR = ROOT / "servers"
 SCHEMA_PATH = ROOT / "schemas" / "server.schema.json"
 
-NAME_RE = re.compile(r"^com\.dell/[a-z0-9]([a-z0-9._-]*[a-z0-9])?$")
+# Change this to your organization's reverse-DNS namespace (e.g. "com.acme").
+NAMESPACE = "com.example"
+NAME_RE = re.compile(rf"^{re.escape(NAMESPACE)}/[a-z0-9]([a-z0-9._-]*[a-z0-9])?$")
 SECRET_VALUE_RE = re.compile(
     r"(ghp_|gho_|github_pat_|xox[baprs]-|sk-[A-Za-z0-9]|AKIA[0-9A-Z]{16}|Bearer\s+\S{8,})"
 )
@@ -86,7 +88,7 @@ def main():
 
         name = doc.get("name", "")
         if name and not NAME_RE.match(name):
-            errors.append(f"{rel}: name '{name}' does not match required pattern com.dell/<name>")
+            errors.append(f"{rel}: name '{name}' does not match required pattern {NAMESPACE}/<name>")
         if name in seen_names:
             errors.append(f"{rel}: duplicate server name '{name}' (also in {seen_names[name]})")
         elif name:

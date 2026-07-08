@@ -1,23 +1,23 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.dell/jira",
+  "name": "com.example/jira",
   "title": "Jira",
-  "description": "Dell Jira MCP server. Search, create, and update Jira issues and boards on jira.dell.com.",
+  "description": "Search, create, and update Jira issues and boards on the internal Jira instance",
   "version": "1.0.0",
   "repository": {
-    "url": "https://github.dell.com/tools/mcp-jira",
+    "url": "https://github.example.com/tools/mcp-jira",
     "source": "github"
   },
   "icons": [
     {
-      "src": "https://jira.dell.com/favicon.png",
+      "src": "https://jira.example.com/favicon.png",
       "mimeType": "image/png"
     }
   ],
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.dell.com/jira/mcp",
+      "url": "https://mcp.example.com/jira/mcp",
       "headers": [
         {
           "name": "Authorization",

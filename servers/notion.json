@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.dell/notion",
+  "name": "com.example/notion",
   "title": "Notion",
   "description": "Official Notion MCP server - search, read, and edit Notion pages and databases",
   "version": "1.0.0",

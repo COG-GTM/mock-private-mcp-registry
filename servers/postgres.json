@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "com.dell/postgres",
+  "name": "com.example/postgres",
   "title": "PostgreSQL (Local)",
   "description": "Postgres MCP Pro: safe SQL access, index tuning, and health checks (runs locally via uvx)",
   "version": "1.0.0",

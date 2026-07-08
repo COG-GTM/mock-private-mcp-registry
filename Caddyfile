@@ -3,7 +3,7 @@
 # Caddy terminates TLS with an auto-generated local CA (`tls internal`) and
 # reverse-proxies to scripts/dev-server.py. We proxy instead of using Caddy's
 # file_server because file_server percent-decodes %2F before path matching,
-# which breaks the literal `com.dell%2F<name>` directory names; the proxy
+# which breaks the literal `com.example%2F<name>` directory names; the proxy
 # passes the escaped path through untouched.
 #
 # Usage:
