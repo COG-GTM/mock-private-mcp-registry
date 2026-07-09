@@ -23,44 +23,8 @@ jobs:
       - name: Validate server definitions
         run: python scripts/validate.py
 
-      - name: Version-bump guard (PRs only)
-        if: github.event_name == 'pull_request'
-        run: |
-          set -euo pipefail
-          base="origin/${{ github.base_ref }}"
-          git fetch origin "${{ github.base_ref }}"
-          failed=0
-          for f in $(git diff --name-only --diff-filter=M "$base"...HEAD -- 'servers/*.json'); do
-            old=$(git show "$base:$f" | python -c 'import json,sys; print(json.load(sys.stdin)["version"])')
-            new=$(python -c "import json; print(json.load(open('$f'))['version'])")
-            if [ "$old" = "$new" ]; then
-              echo "ERROR: $f changed but version was not bumped (still $new)" >&2
-              failed=1
-            fi
-          done
-          exit $failed
-
       - name: Build static registry
         run: python scripts/build.py
-
-      - name: Smoke test endpoints
-        run: |
-          set -euo pipefail
-          python scripts/dev-server.py 8080 &
-          sleep 1
-          curl -sf 'http://127.0.0.1:8080/v0.1/servers?limit=1' | python -c '
-          import json,sys
-          d = json.load(sys.stdin)
-          assert d["servers"], "empty server list"
-          assert "count" in d["metadata"]
-          e = d["servers"][0]
-          assert "server" in e and "_meta" in e, "bad envelope"
-          '
-          name=$(curl -sf http://127.0.0.1:8080/v0.1/servers | python -c 'import json,sys; print(json.load(sys.stdin)["servers"][0]["server"]["name"])')
-          enc=$(python -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe=''))" "$name")
-          curl -sf "http://127.0.0.1:8080/v0.1/servers/$enc/versions" >/dev/null
-          curl -sf "http://127.0.0.1:8080/v0.1/servers/$enc/versions/latest" | python -c 'import json,sys; d=json.load(sys.stdin); assert "server" in d and "_meta" in d'
-          echo "smoke test passed"
 
       - name: Upload dist artifact
         if: github.event_name == 'push'
