@@ -70,7 +70,7 @@ everything in one request.
 
 ## Local testing
 
-Prerequisites: `git` (run from a clone: `build.py` reads `git log` for
+Prerequisites: `git` (run from a full, non-shallow clone: `build.py` reads `git log` for
 `publishedAt`/`updatedAt`), Python 3.7+, `curl` and `jq` (on Debian/Ubuntu:
 `sudo apt install git python3 python3-venv curl jq`).
 
