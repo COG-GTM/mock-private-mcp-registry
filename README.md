@@ -83,7 +83,8 @@ python3 scripts/dev-server.py     # serve on http://127.0.0.1:8080
 
 `build.py` deletes and recreates `dist/`, which breaks a running
 `dev-server.py` (requests then fail with an empty reply). Stop the dev server
-(Ctrl+C) and start it again after every rebuild.
+(Ctrl+C, or `kill %1` if you started it in the background with `&`) and start
+it again after every rebuild.
 
 ```sh
 # The exact availability probe the desktop client sends:
