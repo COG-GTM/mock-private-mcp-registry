@@ -70,10 +70,21 @@ everything in one request.
 
 ## Local testing
 
+Prerequisites: `git` (run from a full, non-shallow clone: `build.py` reads `git log` for
+`publishedAt`/`updatedAt`), Python 3.7+, `curl` and `jq` (on Debian/Ubuntu:
+`sudo apt install git python3 python3-venv curl jq`).
+
+Run from the repo root:
+
 ```sh
 python3 scripts/build.py          # validate + compile into dist/
 python3 scripts/dev-server.py     # serve on http://127.0.0.1:8080
 ```
+
+`build.py` deletes and recreates `dist/`, which breaks a running
+`dev-server.py` (requests then fail with an empty reply). Stop the dev server
+(Ctrl+C, or `pkill -f scripts/dev-server.py` if you started it in the
+background with `&`) and start it again after every rebuild.
 
 ```sh
 # The exact availability probe the desktop client sends:
@@ -83,13 +94,19 @@ curl -s 'http://127.0.0.1:8080/v0.1/servers/com.example%2Fjira/versions/latest' 
 
 Full schema validation needs the `jsonschema` package
 (`python3 -m venv .venv && .venv/bin/pip install jsonschema`, then run scripts
-with `.venv/bin/python`); without it, validate.py falls back to reduced
-structural checks with a warning. CI always installs it.
+with `.venv/bin/python`; on Debian/Ubuntu `venv` needs the `python3-venv`
+package); without it, validate.py falls back to reduced structural checks with
+a warning. CI always installs it.
 
 ### Serving over HTTPS locally (Caddy)
 
 If the client requires an HTTPS registry URL, put [Caddy](https://caddyserver.com)
-in front of the dev server using the repo's `Caddyfile`:
+in front of the dev server using the repo's `Caddyfile`. Install Caddy first
+([install guide](https://caddyserver.com/docs/install); on Ubuntu 24.04
+`sudo apt install caddy` works; the package also starts a `caddy` systemd
+service that holds Caddy's admin port 2019, so stop it first with
+`sudo systemctl stop caddy`), then from the repo root, so Caddy picks
+up `./Caddyfile`:
 
 ```sh
 python3 scripts/dev-server.py &   # backend on http://127.0.0.1:8080 (must be running)
@@ -104,7 +121,9 @@ curl -s 'https://localhost:8443/v0.1/servers?limit=1' | jq .
 ### Visualizing the registry (browser UI)
 
 [vemonet/mcp-registry](https://github.com/vemonet/mcp-registry) is a static
-web UI that can browse any registry implementing this API:
+web UI that can browse any registry implementing this API. It needs Node.js
+20.19+ or 22.12+ (Vite 7; Ubuntu 24.04's apt `nodejs` is 18.19 and
+`npm run dev` fails on it with `crypto.hash is not a function`):
 
 ```sh
 git clone https://github.com/vemonet/mcp-registry
@@ -113,7 +132,9 @@ cd mcp-registry && npm install && npm run dev
 
 Open the UI (default `http://localhost:5173/mcp-registry/`) and paste your
 registry's list endpoint into the URL box at the top, e.g.
-`http://localhost:8080/v0.1/servers`. You should see exactly the servers in
+`http://localhost:8080/v0.1/servers` (with `dev-server.py` running), then
+click the search button next to the search box to reload. You should see
+exactly the servers in
 `servers/`, with the `title`/`icons` the marketplace will display.
 
 ## Deployment (not yet configured)
