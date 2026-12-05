@@ -71,7 +71,7 @@ everything in one request.
 ## Local testing
 
 Prerequisites: `git` (run from a clone: `build.py` reads `git log` for
-`publishedAt`/`updatedAt`), Python 3, `curl` and `jq` (on Debian/Ubuntu:
+`publishedAt`/`updatedAt`), Python 3.7+, `curl` and `jq` (on Debian/Ubuntu:
 `sudo apt install git python3 python3-venv curl jq`).
 
 Run from the repo root:
