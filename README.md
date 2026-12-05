@@ -102,8 +102,10 @@ a warning. CI always installs it.
 If the client requires an HTTPS registry URL, put [Caddy](https://caddyserver.com)
 in front of the dev server using the repo's `Caddyfile`. Install Caddy first
 ([install guide](https://caddyserver.com/docs/install); on Ubuntu 24.04
-`sudo apt install caddy` works), then from the repo root, so Caddy picks up
-`./Caddyfile`:
+`sudo apt install caddy` works; the package also starts a `caddy` systemd
+service that holds Caddy's admin port 2019, so stop it first with
+`sudo systemctl disable --now caddy`), then from the repo root, so Caddy picks
+up `./Caddyfile`:
 
 ```sh
 python3 scripts/dev-server.py &   # backend on http://127.0.0.1:8080 (must be running)
