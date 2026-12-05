@@ -105,7 +105,7 @@ in front of the dev server using the repo's `Caddyfile`. Install Caddy first
 ([install guide](https://caddyserver.com/docs/install); on Ubuntu 24.04
 `sudo apt install caddy` works; the package also starts a `caddy` systemd
 service that holds Caddy's admin port 2019, so stop it first with
-`sudo systemctl disable --now caddy`), then from the repo root, so Caddy picks
+`sudo systemctl stop caddy`), then from the repo root, so Caddy picks
 up `./Caddyfile`:
 
 ```sh
